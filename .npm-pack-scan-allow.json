@@ -1,0 +1,6 @@
+{
+  "addresses": [
+    { "sha256": "2afe81ce3751a0b8b76458d65880686f83aa17addb3106c3a1a2c676a554ed4f", "why": "the trusted recorder verify() checks answer records against (src/contracts.ts answerRecorder), a run-time constant; the same owner exception as bin/public-check.ignore" }
+  ],
+  "kinds": []
+}
