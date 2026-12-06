@@ -15,6 +15,10 @@ with provenance by `.github/workflows/publish.yml`.
 - `jobs({ network, limit })`: `GET /v1/jev/jobs`, the graded jobs on the devnet 36927 or Base 8453, each with its rubric,
   verdict, checks, answers digest, on-chain record and the release or refund that followed. Types `JevJob`, `JevJobs`.
 - Your own TypeSafe key (`key`) still goes straight to TypeSafe; it is never sent to the layer.
+- A paid sale, graded: `examples/grade-sale.mjs` reads a sale's grade from its record (`GET /v1/resale/sales/{id}`),
+  fetches the decision it names and recomputes its digest with `verifyDecision`, then compares it with the digest the
+  recorder wrote on chain (the grade's signature). With the operator's key it asks the layer to grade the sale first:
+  code checks, then Jev on TypeSafe System One. README: "A paid sale, graded".
 
 ## 0.4.0
 
