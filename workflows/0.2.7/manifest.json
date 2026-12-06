@@ -6,7 +6,7 @@
       "file": "hire-judge-settle.json",
       "source_id": "tfnhiresettle001",
       "name": "Taifoon — HIRE → JUDGE → SETTLE (devnet 36927)",
-      "sha256": "2f746f9cd8c46b0342d99eb18b555696b9cfbfa3118b83905d7f92453e53da06",
+      "sha256": "315a7a65b5d281b52988013c694e5d792fb0d894b38d2100f4c8fefd2d17088c",
       "nodes": 18,
       "packages": [
         "n8n-nodes-taifoon",

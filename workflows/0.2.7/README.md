@@ -24,7 +24,7 @@ One hire from offer to settlement. The seller’s reply is held with its digest;
 
 **Needs:** n8n-nodes-taifoon ≥ 0.4.5 and n8n-nodes-taifoon-devnet-signer ≥ 0.3.0 (custom extensions), @taifoon/n8n-nodes-typesafe ≥ 2.0.1; a Taifoon relayer key, your TypeSafe key, and two devnet 36927 keys (buyer, seller) with gas and dUSDC. **Outputs:** the whole JOB (Receipt, then Proofs · wait): handshake, verdict, decision with its devnet anchor tx, and every settlement transaction with its proof link.
 
-- source: `tfnhiresettle001` on n8n.taifoon.dev · sha256 `2f746f9cd8c46b0342d99eb18b555696b9cfbfa3118b83905d7f92453e53da06`
+- source: `tfnhiresettle001` on n8n.taifoon.dev · sha256 `315a7a65b5d281b52988013c694e5d792fb0d894b38d2100f4c8fefd2d17088c`
 - nodes: `n8n-nodes-taifoon`, `@taifoon/n8n-nodes-typesafe`, `n8n-nodes-taifoon-devnet-signer`; built-ins manualTrigger v1, set v3.4, code v2, if v2.2
 - credentials: `taifoonRelayerApi`, `taifoonTypeSafeApi`, `taifoonDevnetKeyApi`
 

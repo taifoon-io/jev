@@ -302,7 +302,7 @@ The decision, trimmed:
 The devnet's recorders, `0x15d34AAf54267DB7D7c367839AAf71A00a2C6A65` and `0x9965507D1a55bcC2695C58ba16FB37d819B0A4dc`, are
 the well-known public development accounts. A devnet record therefore shows what was graded and when; it is not a
 safeguard. On Base, JevAnswerLog `0x8e9B9cE86a2d55c10318607b0c815B7B8C66254d` has one trusted recorder,
-`0xe9F0E71e7Fc66864126C0aE5588a7858b25dE51D` (see [ON_CHAIN.md](ON_CHAIN.md)).
+the Taifoon recorder account (see [ON_CHAIN.md](ON_CHAIN.md)).
 
 ## 5. Monad specifics
 
@@ -310,7 +310,7 @@ safeguard. On Base, JevAnswerLog `0x8e9B9cE86a2d55c10318607b0c815B7B8C66254d` ha
 |---|---|
 | chain | Monad, chain id 143 (`eip155:143`); explorer <https://monadscan.com> |
 | USDC | `0x754704Bc059F8C67012fEd69BC8A327a5aafb603`: 6 decimals, EIP-712 domain name `USDC`, version `2`, EIP-3009 `transferWithAuthorization` |
-| our payer | `0x5808980304CaF94C512884a6D1299664913E218E`: the `from` of an `exact` authorization when Taifoon itself pays a seller |
+| our payer | the Taifoon payer account: the `from` of an `exact` authorization when Taifoon itself pays a seller |
 | Chainlink MON / USD | `0xBcD78f76005B7515837af6b50c7C52BCf73822fb` on Monad (8 decimals), used to price Monad gas |
 | public RPCs | `https://rpc.monad.xyz`, `https://rpc1.monad.xyz`, `https://rpc2.monad.xyz`, `https://rpc-mainnet.monadinfra.com` |
 

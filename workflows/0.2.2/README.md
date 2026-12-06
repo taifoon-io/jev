@@ -22,7 +22,7 @@ The n8n workflows that run Jev on n8n.taifoon.dev, exported with credential refe
 
 One hire from offer to settlement. The seller’s reply is held with its digest; prepare decides the facts (a hard fail skips Jev); your TypeSafe credential answers the four RUBRIC_v1 questions; answers composes the verdict under THRESHOLDS_v1, records decision.v2 and jev.answer.v1 and anchors them on the devnet logs; a complete settles through the devnet assurance hook (approve, fund, submit, complete), needs_review is held. Executions 86 and 88 of this workflow are the golden runs @taifoon/jev re-derives.
 
-- source: `tfnhiresettle001` on n8n.taifoon.dev · sha256 `7053740d120a0d46a0e35ce75194b8529579d353f83a081e80c58dcb663f0958`
+- source: `tfnhiresettle001` on n8n.taifoon.dev · sha256 `eba07319ec4ff03319fde52e3d0b3d1ca9c5f0d4c7f5a26eccbcac411cb94de0`
 - nodes: `n8n-nodes-taifoon`, `@taifoon/n8n-nodes-typesafe`, `n8n-nodes-taifoon-devnet-signer`; built-ins manualTrigger v1, set v3.4, code v2, if v2.2
 - credentials: `taifoonRelayerApi`, `taifoonTypeSafeApi`, `taifoonDevnetKeyApi`
 

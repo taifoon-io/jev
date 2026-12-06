@@ -12,7 +12,7 @@ On Base (8453), since 0.2.0:
 
 | Contract | Address | Rule |
 |---|---|---|
-| JevAnswerLog | `0x8e9B9cE86a2d55c10318607b0c815B7B8C66254d` | Same bytecode. The only `trusted` recorder is `0xe9F0E71e7Fc66864126C0aE5588a7858b25dE51D` |
+| JevAnswerLog | `0x8e9B9cE86a2d55c10318607b0c815B7B8C66254d` | Same bytecode. The only `trusted` recorder is the Taifoon recorder account |
 | JevDecisionLog | `0x209490d6A0FFC5368A42b0c2208BDCda853f6a92` | Same bytecode. The recorder is `msg.sender` |
 
 `record(receipt, { network: 'base' })` returns the Base calls with `to` set. `verify(digest, { network: 'base' })` and

@@ -1,0 +1,5 @@
+addresses src/contracts.ts # the trusted recorder the library checks answers against, a run-time constant
+addresses test/fixtures/decision-exec109-1790522234088-10691d5017.json # a recorded decision, pinned by its digest
+addresses test/fixtures/decision-exec86-1790492280929-781b0fce9c.json # a recorded decision, pinned by its digest
+addresses test/fixtures/decision-exec88-1790493351706-abea2dbbfd.json # a recorded decision, pinned by its digest
+addresses test/fixtures/evaluator-calls.json # recorded calls, pinned by the tests
