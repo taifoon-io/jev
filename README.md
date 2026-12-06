@@ -138,6 +138,31 @@ seat. The decision is anchored on the Taifoon devnet in
 `npx @taifoon/jev run --demo` replays it from [`examples/jobs/base-bitagent-7287.recorded.json`](examples/jobs/base-bitagent-7287.recorded.json)
 with no key and no network, and arrives at the same decision digest.
 
+## A paid sale, graded
+
+Every sale the coordination layer resells carries its grade on its record, `GET /v1/resale/sales/{id}` → `grade`:
+
+```json
+{ "verdict": "complete", "checks": [{ "id": "answer_exact", "ok": true }],
+  "grader": { "by": "jev", "model": "jev-1.14.0", "connection": "systemone", "rubric": "RUBRIC_v2" },
+  "decision_id": "decision-…", "decision": "/v1/judge/decisions/decision-…",
+  "signature": { "scheme": "jev.decision.v2", "digest": "0x…", "anchor": { "chain": 36927, "tx": "0x…" } },
+  "recorded_at": "…" }
+```
+
+Code checks the delivered answer first; a failed check is a `reject` by code, and Jev is not asked. Otherwise Jev
+answers on TypeSafe System One and code composes the verdict. The decision's digest is written on chain by the
+recorder, and that transaction is the grade's signature. A sale is paid out to its seller only on a passing, signed
+grade. A sale without a grade says why: `ungraded.reason` is `no_handshake` or `awaiting_grade`.
+
+```bash
+node examples/grade-sale.mjs rs_mxavzi5u_2c9be03f18
+```
+
+[`examples/grade-sale.mjs`](examples/grade-sale.mjs) reads the grade, fetches the decision it names and recomputes
+its digest offline with `verifyDecision`, then compares it with the digest on chain. The operator of the sale can
+set `TAIFOON_RELAYER_KEY` to have the layer grade the sale first.
+
 ## In Claude Code and other agents
 
 The repository ships a `jev-grader` skill that teaches an agent to grade a delivery the right way: the job as the buyer
