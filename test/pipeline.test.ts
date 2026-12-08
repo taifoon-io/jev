@@ -87,6 +87,17 @@ describe('pipeline() on the coordination layer', () => {
   });
 });
 
+describe('pipeline() on the public cut of the quote (_POOLS_FUNDED_ONLY_v1_)', () => {
+  it('a quote with no premium fields (no funded pool covers the seller) ends the premium step ok, with null premium terms', async () => {
+    const { premium: _p, premium_ratio: _r, premium_label: _l, pool_id: _i, ...cut } = quote as Record<string, unknown>;
+    const { f } = layer({ '/v1/pools/quote': () => json({ ...cut, guaranteed: false }) });
+    const t = await pipeline({ fetch: f, key: 'apikey_x', network: 'devnet' });
+    const step = t.steps.find((s) => s.id === 'premium')!;
+    expect(step.ok).toBe(true);
+    expect(t.quote).toMatchObject({ guaranteed: false, premium_ratio: null, premium_label: null, premium: null });
+  });
+});
+
 describe('pipeline() independent of the layer', () => {
   it('your own pack + your answers: no request at all, receipt verifies, calls ready, premium skipped', async () => {
     const f = vi.fn() as unknown as typeof fetch;

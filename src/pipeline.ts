@@ -252,7 +252,9 @@ export async function pipeline(o: PipelineOpts = {}): Promise<Trace> {
     const price = o.priceUsdc ?? budget;
     if (!price) return { skip: 'no price for the job' };
     t.quote = await getJson<Quote>(f, `${layer}/v1/pools/quote`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ seller, price_usdc: price, chainId: 8453 }) });
-    return { guaranteed: t.quote.guaranteed, premium_ratio: t.quote.premium_ratio, premium_label: t.quote.premium_label, record: t.quote.record ?? null };
+    // _POOLS_FUNDED_ONLY_v1_ (web, 2026-11-22): a keyless or customer quote carries no premium where no funded pool covers the seller
+    t.quote = { ...t.quote, premium_ratio: t.quote.premium_ratio ?? null, premium_label: t.quote.premium_label ?? null, premium: t.quote.premium ?? null };
+    return { guaranteed: t.quote.guaranteed === true, premium_ratio: t.quote.premium_ratio, premium_label: t.quote.premium_label, record: t.quote.record ?? null };
   });
 
   await step('verify', async () => {

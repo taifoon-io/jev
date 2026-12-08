@@ -14,8 +14,8 @@ export const REGISTRY = process.env.ADDRESS_REGISTRY ?? join(root, '..', '..', '
 export const PICKS = [
   ['devnetAnswerLog', 'jev', 36927, 'JevAnswerLog (devnet)'],
   ['devnetDecisionLog', 'jev', 36927, 'JevDecisionLog (devnet)'],
-  ['devnetJudgeAdapter', 'taifoon-assurance', 36927, 'JudgeAdapter (devnet)'],
-  ['devnetAssuranceHook', 'taifoon-assurance', 36927, 'AssuranceHook (proxy, devnet)'],
+  ['devnetJudgeAdapter', 'taifoon-assurance', 36927, 'JudgeAdapter V4 fee-forwarding (devnet, KMS line)'],
+  ['devnetAssuranceHook', 'taifoon-assurance', 36927, 'AssuranceHook V4 (proxy, devnet, dUSDC, KMS line)'],
   ['baseAnswerLog', 'jev', 8453, 'JevAnswerLog'],
   ['baseAnswerLogFirstDeploy', 'jev', 8453, 'JevAnswerLog (first deploy)'],
   ['baseDecisionLog', 'jev', 8453, 'JevDecisionLog'],

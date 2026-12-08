@@ -5,10 +5,10 @@ export const REGISTRY_ADDRESSES = {
   devnetAnswerLog: { chainId: 36927, address: '0xD8c1d8188Fc8EE388792f6EB3B3dbd4f341Ba8e3', block: 1106754 },
   /** jev · JevDecisionLog (devnet) (devnet-only) */
   devnetDecisionLog: { chainId: 36927, address: '0x1D622511862DD7DEffB8fEeBc225E0FAdA1e9A05', block: 981099 },
-  /** taifoon-assurance · JudgeAdapter (devnet) (devnet-only) */
-  devnetJudgeAdapter: { chainId: 36927, address: '0xbd4c9e797a8DBbfdde9C77bc5A5b21ACf611Db8f', block: null },
-  /** taifoon-assurance · AssuranceHook (proxy, devnet) (devnet-only) */
-  devnetAssuranceHook: { chainId: 36927, address: '0x7110C8951d17B69054395742e265bbd98259564A', block: 909786 },
+  /** taifoon-assurance · JudgeAdapter V4 fee-forwarding (devnet, KMS line) (devnet-only) */
+  devnetJudgeAdapter: { chainId: 36927, address: '0x76D0bfcD7f59964d955ACCF2a361Ff686bCf5b4e', block: 1265521 },
+  /** taifoon-assurance · AssuranceHook V4 (proxy, devnet, dUSDC, KMS line) (devnet-only) */
+  devnetAssuranceHook: { chainId: 36927, address: '0x61Aeae6288C52f926019f8914c1fce05f9624eFC', block: 1265511 },
   /** jev · JevAnswerLog (live) */
   baseAnswerLog: { chainId: 8453, address: '0x8e9B9cE86a2d55c10318607b0c815B7B8C66254d', block: 51863008 },
   /** jev · JevAnswerLog (first deploy) (superseded) */

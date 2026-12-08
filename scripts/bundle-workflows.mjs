@@ -46,9 +46,13 @@ const sha = (s) => createHash('sha256').update(s).digest('hex');
 const short = (id) => (id ? String(id).replace('https://www.taifoon.io/schemas/coordination/v1/', '') : '—');
 const ids = (v) => (Array.isArray(v) ? v.map(short).join(' + ') : short(v));
 
+/** the sample candidate a public workflow carries instead of the address a run used */
+export const SAMPLE_CANDIDATE = '0x00000000000000000000000000000000000000dEaD';
 export function sanitize(w) {
   const nodes = w.nodes.map((n) => {
     const out = { ...n };
+    const set = n.parameters?.assignments?.assignments;
+    if (Array.isArray(set)) out.parameters = { ...n.parameters, assignments: { ...n.parameters.assignments, assignments: set.map((a) => (a.name === 'candidate' && /^0x[0-9a-fA-F]{40}$/.test(String(a.value)) ? { ...a, value: SAMPLE_CANDIDATE } : a)) } };
     if (n.credentials) out.credentials = Object.fromEntries(Object.keys(n.credentials).map((type) => [type, { id: '', name: `REPLACE: ${type}` }]));
     return out;
   });

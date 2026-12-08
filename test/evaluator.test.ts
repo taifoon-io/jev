@@ -15,7 +15,7 @@ describe.each(cases.filter((c) => c.verdict))('$name', (c) => {
     const [id, a1, a2] = c.args;
     let call;
     if (c.protocol === 'assurance-hook') call = evaluatorCall('assurance-hook', id as string, c.verdict!, D, { to: c.to });
-    else if (c.protocol === 'judge-adapter') call = evaluatorCall('judge-adapter', id as string, Number(a1) === 1 ? 'complete' : 'reject', c.args[3] as `0x${string}`);
+    else if (c.protocol === 'judge-adapter') call = evaluatorCall('judge-adapter', id as string, Number(a1) === 1 ? 'complete' : 'reject', c.args[3] as `0x${string}`, { to: c.to });
     else if (c.protocol === 'virtuals-erc8183') call = evaluatorCall('virtuals-erc8183', id as string, c.verdict!, a1 as `0x${string}`);
     else if (c.protocol === 'virtuals-memo-acp') call = evaluatorCall('virtuals-memo-acp', id as string, a1 ? 'complete' : 'reject', D, { reason: a2 as string });
     else call = evaluatorCall('bitagent-erc8183', id as string, a1 ? 'complete' : 'reject', D, { seat: 'platform' });

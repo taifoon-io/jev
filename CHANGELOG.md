@@ -3,6 +3,10 @@
 All notable changes to `@taifoon/jev`. Versions follow the GitHub releases of this repository; each is published to npm
 with provenance by `.github/workflows/publish.yml`.
 
+## 0.5.1
+
+- The devnet defaults (`CONTRACTS.devnet.assuranceHook`, `judgeAdapter`) point at the governance-owned line: hook 0x61Ae…4eFC, adapter 0x76D0…5b4e. The earlier hook and adapter were owned by a public test key and are retired.
+
 ## 0.5.0
 
 - Through coord by default (`_JEV_THROUGH_COORD_v1_`): a grade without your own key is `POST /v1/jev/grade` on the

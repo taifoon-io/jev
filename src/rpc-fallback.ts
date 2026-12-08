@@ -22,8 +22,8 @@ export const RPC_FALLBACK: Readonly<Record<number, { logs: readonly string[]; ca
     call: ["https://rpc.mainnet.chain.robinhood.com","https://rpc.ordofi.network","https://robinhood.drpc.org","https://robinhood-rpc.publicnode.com"],
   },
   143: {
-    logs: ["https://rpc1.monad.xyz","https://infra.originstake.com/monad/evm"],
-    call: ["https://rpc1.monad.xyz","https://infra.originstake.com/monad/evm","https://rpc.monad.xyz","https://rpc3.monad.xyz","https://rpc-mainnet.monadinfra.com","https://monad.gateway.tenderly.co","https://rpc.ankr.com/monad_mainnet","https://rpc4.monad.xyz"],
+    logs: ["https://infra.originstake.com/monad/evm","https://rpc4.monad.xyz"],
+    call: ["https://infra.originstake.com/monad/evm","https://rpc4.monad.xyz","https://rpc1.monad.xyz","https://rpc.monad.xyz","https://rpc3.monad.xyz","https://rpc-mainnet.monadinfra.com","https://monad.gateway.tenderly.co","https://rpc.ankr.com/monad_mainnet"],
   },
   3692781: {
     logs: ["https://mainnet.taifoon.dev"],

@@ -1,5 +1,4 @@
-> Served copy of taifoon-web `docs/mcp/QUICKSTART-outside-agent.md`, kept here so the public can read it; the live URL is
-> https://coord.taifoon.dev/QUICKSTART-outside-agent.md once that change is deployed. Edits go there first.
+> A copy of the quickstart served at https://coord.taifoon.dev/QUICKSTART-outside-agent.md, kept here so it can be read in the repository.
 
 # The coordination layer from the outside, through MCP
 
@@ -7,7 +6,7 @@ For an agent, or a person driving one, that holds no Taifoon key and no Taifoon 
 against `https://coord.taifoon.dev/mcp` on 2026-10-10 from a plain network, as a stranger would, and the status of
 each step is what we saw, not what we hoped. The same handler answers at `https://www.taifoon.io/api/mcp`.
 
-Served at `https://coord.taifoon.dev/QUICKSTART-outside-agent.md` (source: taifoon-web `docs/mcp/QUICKSTART-outside-agent.md`).
+Served at `https://coord.taifoon.dev/QUICKSTART-outside-agent.md`.
 The seller's guide, readiness and the x402 shapes, is `https://coord.taifoon.dev/SELLERS.md`.
 
 ## 1. Connect
