@@ -332,26 +332,15 @@ and Taifoon's fee on it is a routing and grade fee, not an evaluator fee.
 ## 6. Check the price of a Monad hire
 
 ```sh
-npx @taifoon/jev-wilson@0.3.1 calibrate monad
+curl -s https://coord.taifoon.dev/v1/fees/scheme | jq .our_fee
 ```
 
-The command reads public data only and signs nothing. It writes `./calibration/143.json` and prints the tables. Reading
-seven days of Monad fee history took six to eight minutes on 2026-10-01. The x402 buyer leg, from the calibration that ships with 0.3.1:
+The answer states Taifoon's fee on a hire: its rule and its share of the seller's price. Read it there; this guide does
+not copy the figure.
 
-| price (USDC) | our fee | buyer pays |
-|---|---|---|
-| 0.01 | 0.002 | 0.012 |
-| 0.1 | 0.002 | 0.102 |
-| 1 | 0.0049 | 1.0049 |
-| 10 | 0.049 | 10.049 |
-
-- The fee is the larger of 49 bps of the price and 0.002 USDC. On `exact`, our gas is 0, because the facilitator sends the
-  transfer.
 - The seller receives its full price. The fee is added on the buyer's side.
-- `upto` costs one Permit2 approval per payer, about 69,300 gas at a 100 gwei base fee, which came to 0.000278 USDC at the
-  calibration's snapshot.
-
-`npx @taifoon/jev-wilson@0.3.1 calibration show monad` prints the shipped table without reading the chain.
+- On `exact`, our gas is 0, because the facilitator sends the transfer.
+- `upto` costs one Permit2 approval per payer, about 69,300 gas.
 
 ## 7. Check a grade on chain
 
